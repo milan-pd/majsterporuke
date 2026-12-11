@@ -1,1 +1,1295 @@
 # majsterporuke
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>MajsterPoRuke – Prievidza a okolie</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #e6f4f1;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 88px;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-top {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .role-switch {
+      display: flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .credit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .credit-value {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 8px 11px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .tag-credit {
+      background: var(--accent-soft);
+      color: #92400e;
+    }
+
+    .tag-ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .job-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    .photo-preview {
+      margin-top: 8px;
+      max-height: 180px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--success-soft);
+      border: 1px solid #bbf7d0;
+      font-size: 13px;
+    }
+
+    .offer-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      background: #fafafa;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 580px) {
+      .packages-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pkg-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      flex: 1;
+      max-width: 180px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      z-index: 60;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .step-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-badge">MP</div>
+        <div>
+          <div class="brand-title">MajsterPoRuke</div>
+          <div class="brand-sub" id="activeProviderLabel">Prievidza a okolie • Demo</div>
+        </div>
+      </div>
+      <div class="role-switch" role="tablist" aria-label="Prepnutie režimu">
+        <button class="role-btn active" id="roleCustomerBtn" onclick="setRole('customer')">Zákazník</button>
+        <button class="role-btn" id="roleProviderBtn" onclick="setRole('provider')">Som Majster</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <main class="container" id="appContent"></main>
+
+  <nav class="bottom-nav" id="bottomNav"></nav>
+
+  <!-- Modálne okno pre 2-krokovú registráciu majstra / servisu -->
+  <div class="modal-backdrop" id="registerModal" onclick="closeRegisterIfBackdrop(event)">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 style="margin:0; font-size:18px;">Registrácia majstra / servisu</h3>
+        <button class="btn btn-light btn-sm" onclick="closeRegisterModal()">✕</button>
+      </div>
+      <div class="step-pill" id="regStepBadge">Krok 1 z 2 • Základné údaje</div>
+
+      <div id="regStep1">
+        <div class="form-group">
+          <label for="regName">Meno majstra alebo názov servisu *</label>
+          <input type="text" id="regName" placeholder="napr. Servis Horná Nitra alebo Marek Kováč" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="regTrade">Hlavný odbor *</label>
+            <select id="regTrade">
+              <option value="Automechanik">Automechanik</option>
+              <option value="Autoelektrikár">Autoelektrikár</option>
+              <option value="Pneuservis">Pneuservis</option>
+              <option value="Inštalatér / Kúrenár">Inštalatér / Kúrenár</option>
+              <option value="Elektrikár">Elektrikár</option>
+              <option value="Hodinový manžel">Hodinový manžel</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regCity">Mesto / obec *</label>
+            <input type="text" id="regCity" value="Prievidza" placeholder="napr. Prievidza, Bojnice..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regPhone">Telefón pre odomknuté kontakty *</label>
+          <input type="tel" id="regPhone" placeholder="+421 900 123 456" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button class="btn btn-primary" onclick="goToRegStep2()">Pokračovať na krok 2 →</button>
+        </div>
+      </div>
+
+      <div id="regStep2" style="display:none;">
+        <div class="form-group">
+          <label for="regRadius">Dojazd / oblasť pôsobenia</label>
+          <input type="text" id="regRadius" value="Prievidza a okolie do 25 km" />
+        </div>
+        <div class="form-group">
+          <label for="regNote">Krátky popis (skúsenosti, výbava, termíny)</label>
+          <textarea id="regNote" placeholder="napr. Diagnostika, brzdy, výmeny olejov, rýchle termíny cez týždeň..."></textarea>
+        </div>
+        <div class="contact-box" style="background:var(--primary-soft); border-color:#99f6e4; color:var(--primary-dark);">
+          <strong>Uvítací bonus: +10 kreditov zadarmo</strong> po dokončení registrácie, aby si mohol hneď vyskúšať odomknutie dopytu.
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
+          <button class="btn btn-light" onclick="goToRegStep1()">← Späť</button>
+          <button class="btn btn-success" onclick="finishProviderRegistration()">Dokončiť (+10 kreditov)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'majsterporuke_mvp_v1';
+
+    const DEFAULT_STATE = {
+      role: 'customer',
+      customerTab: 'new', // 'new' | 'mine'
+      providerTab: 'jobs', // 'jobs' | 'unlocked' | 'credits'
+      selectedFilter: 'Všetko',
+      searchQuery: '',
+      credits: 10,
+      hasMonthlyPass: false,
+      activeProvider: {
+        name: 'Jozef Horváth – Auto & Dom',
+        trade: 'Automechanik',
+        city: 'Prievidza',
+        phone: '+421 905 412 889',
+        radius: 'Prievidza a okolie',
+        note: 'Opravy áut, brzdy, diagnostika aj drobné domáce opravy.'
+      },
+      jobs: [
+        {
+          id: 'job-1',
+          title: 'Prezutie a vyváženie 4 kolies (R16)',
+          trade: 'Pneuservis',
+          city: 'Prievidza',
+          timing: 'Tento týždeň',
+          budget: '35 – 50 €',
+          material: 'Pneumatiky mám vlastné',
+          description: 'Potrebujem prezuť 4 hliníkové disky R16 na osobnom aute, ideálne poobede.',
+          photo: '',
+          creditCost: 4,
+          customerName: 'Martin K.',
+          customerPhone: '+421 911 234 567',
+          status: 'open',
+          unlocked: false,
+          offers: [],
+          review: null
+        },
+        {
+          id: 'job-2',
+          title: 'Výmena predných brzdových platničiek a kotúčov',
+          trade: 'Automechanik',
+          city: 'Bojnice',
+          timing: 'Do 3 dní',
+          budget: '140 – 220 €',
+          material: 'Dohodou so servisom',
+          description: 'Pri brzdení počuť mierne pískanie a cítiť jemné chvenie do volantu. Auto Škoda Octavia.',
+          photo: '',
+          creditCost: 8,
+          customerName: 'Lucia M.',
+          customerPhone: '+421 908 765 432',
+          status: 'open',
+          unlocked: false,
+          offers: [],
+          review: null
+        },
+        {
+          id: 'job-3',
+          title: 'Výmena podomietkovej batérie a oprava prívodu vody',
+          trade: 'Inštalatér / Kúrenár',
+          city: 'Handlová',
+          timing: 'Budúci týždeň',
+          budget: '180 – 300 €',
+          material: 'Časť materiálu mám',
+          description: 'Kvapká batéria v kúpeľni, treba skontrolovať prívody a vymeniť ventil.',
+          photo: '',
+          creditCost: 12,
+          customerName: 'Peter S.',
+          customerPhone: '+421 903 551 209',
+          status: 'open',
+          unlocked: false,
+          offers: [],
+          review: null
+        }
+      ]
+    };
+
+    let state = loadState();
+    let draftPhotoDataUrl = '';
+    let offerInputs = {};
+    let reviewInputs = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          activeProvider: {
+            ...DEFAULT_STATE.activeProvider,
+            ...(parsed.activeProvider || {})
+          },
+          jobs: Array.isArray(parsed.jobs) && parsed.jobs.length ? parsed.jobs : structuredClone(DEFAULT_STATE.jobs)
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignoruj ak je úložisko plné (napr. pri veľkej fotke)
+      }
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setRole(role) {
+      state.role = role;
+      saveState();
+      render();
+    }
+
+    function setCustomerTab(tab) {
+      state.customerTab = tab;
+      saveState();
+      render();
+    }
+
+    function setProviderTab(tab) {
+      state.providerTab = tab;
+      saveState();
+      render();
+    }
+
+    function computeCreditCost(budgetText, descriptionText) {
+      const combined = `${budgetText} ${descriptionText}`.toLowerCase();
+      const numbers = (budgetText.match(/\d+/g) || []).map(Number);
+      const maxNum = numbers.length ? Math.max(...numbers) : 0;
+
+      if (maxNum >= 180 || combined.includes('rekonštruk') || combined.includes('komplet') || combined.includes('motor') || combined.includes('rozvod')) {
+        return 12;
+      }
+      if (maxNum >= 70 || combined.includes('brzd') || combined.includes('oprava') || combined.includes('diagnost')) {
+        return 8;
+      }
+      return 4;
+    }
+
+    function handlePhotoChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        draftPhotoDataUrl = '';
+        render();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        draftPhotoDataUrl = String(reader.result || '');
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleCustomTradeInput() {
+      const sel = document.getElementById('jobTrade');
+      const wrap = document.getElementById('customTradeWrap');
+      if (!sel || !wrap) return;
+      wrap.style.display = sel.value === 'Iné (vlastný odbor)' ? 'block' : 'none';
+    }
+
+    function submitJob(event) {
+      event.preventDefault();
+      const title = document.getElementById('jobTitle').value.trim();
+      const selTrade = document.getElementById('jobTrade').value;
+      const customTrade = (document.getElementById('jobCustomTrade')?.value || '').trim();
+      const trade = selTrade === 'Iné (vlastný odbor)' ? (customTrade || 'Iné remeslo') : selTrade;
+      const city = document.getElementById('jobCity').value.trim() || 'Prievidza';
+      const timing = document.getElementById('jobTiming').value;
+      const budget = document.getElementById('jobBudget').value.trim() || 'Dohodou';
+      const material = document.getElementById('jobMaterial').value;
+      const description = document.getElementById('jobDescription').value.trim();
+      const customerName = document.getElementById('customerName').value.trim() || 'Zákazník';
+      const customerPhone = document.getElementById('customerPhone').value.trim() || '+421 900 000 000';
+
+      if (!title || !description) {
+        showToast('Vyplň názov dopytu a krátky popis.');
+        return;
+      }
+
+      const creditCost = computeCreditCost(budget, description);
+      const newJob = {
+        id: 'job-' + Date.now(),
+        title,
+        trade,
+        city,
+        timing,
+        budget,
+        material,
+        description,
+        photo: draftPhotoDataUrl,
+        creditCost,
+        customerName,
+        customerPhone,
+        status: 'open',
+        unlocked: false,
+        offers: [],
+        review: null
+      };
+
+      state.jobs.unshift(newJob);
+      draftPhotoDataUrl = '';
+      state.customerTab = 'mine';
+      saveState();
+      showToast(`Dopyt pridaný (${creditCost} kreditov za odomknutie).`);
+      render();
+    }
+
+    function unlockJob(jobId) {
+      const job = state.jobs.find(j => j.id === jobId);
+      if (!job || job.unlocked) return;
+
+      if (!state.hasMonthlyPass) {
+        if (state.credits < job.creditCost) {
+          showToast('Nemáš dosť kreditov. Dobite si ich v sekcii Kredity.');
+          return;
+        }
+        state.credits -= job.creditCost;
+      }
+
+      job.unlocked = true;
+      saveState();
+      showToast(state.hasMonthlyPass ? 'Kontakt odomknutý (aktívny paušál).' : `Odomknuté za ${job.creditCost} kreditov.`);
+      render();
+    }
+
+    function sendOffer(jobId) {
+      const job = state.jobs.find(j => j.id === jobId);
+      if (!job) return;
+      const input = offerInputs[jobId] || { price: '', note: '' };
+      if (!input.price.trim()) {
+        showToast('Zadaj orientačnú cenu ponuky.');
+        return;
+      }
+
+      job.offers.push({
+        id: 'offer-' + Date.now(),
+        providerName: state.activeProvider.name,
+        providerTrade: state.activeProvider.trade,
+        providerPhone: state.activeProvider.phone,
+        price: input.price.trim(),
+        note: input.note.trim() || 'Viem prísť podľa dohody.',
+        accepted: false
+      });
+
+      offerInputs[jobId] = { price: '', note: '' };
+      saveState();
+      showToast('Cenová ponuka odoslaná zákazníkovi.');
+      render();
+    }
+
+    function acceptOffer(jobId, offerId) {
+      const job = state.jobs.find(j => j.id === jobId);
+      if (!job) return;
+      job.offers.forEach(o => {
+        o.accepted = o.id === offerId;
+      });
+      job.status = 'booked';
+      saveState();
+      showToast('Ponuka potvrdená. Zákazka je dohodnutá.');
+      render();
+    }
+
+    function submitReview(jobId) {
+      const job = state.jobs.find(j => j.id === jobId);
+      if (!job) return;
+      const r = reviewInputs[jobId] || { rating: 5, comment: '' };
+      job.review = {
+        rating: Number(r.rating) || 5,
+        comment: r.comment.trim() || 'Spoľahlivá a rýchla dohoda.'
+      };
+      saveState();
+      showToast('Recenzia uložená.');
+      render();
+    }
+
+    function buyPackage(creditsAmount, priceEur, label) {
+      state.credits += creditsAmount;
+      saveState();
+      showToast(`Pripísaných +${creditsAmount} kreditov (${label}, ${priceEur} €).`);
+      render();
+    }
+
+    function toggleMonthlyPass() {
+      state.hasMonthlyPass = !state.hasMonthlyPass;
+      saveState();
+      showToast(state.hasMonthlyPass ? 'Mesačný paušál aktivovaný (demo).' : 'Mesačný paušál vypnutý.');
+      render();
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      draftPhotoDataUrl = '';
+      showToast('Demo údaje boli obnovené.');
+      render();
+    }
+
+    // 2-kroková registrácia majstra
+    function openRegisterModal() {
+      document.getElementById('registerModal').classList.add('open');
+      goToRegStep1();
+    }
+
+    function closeRegisterModal() {
+      document.getElementById('registerModal').classList.remove('open');
+    }
+
+    function closeRegisterIfBackdrop(e) {
+      if (e.target.id === 'registerModal') closeRegisterModal();
+    }
+
+    function goToRegStep1() {
+      document.getElementById('regStepBadge').textContent = 'Krok 1 z 2 • Základné údaje';
+      document.getElementById('regStep1').style.display = 'block';
+      document.getElementById('regStep2').style.display = 'none';
+    }
+
+    function goToRegStep2() {
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      if (!name || !phone) {
+        showToast('Vyplň meno / názov servisu a telefón.');
+        return;
+      }
+      document.getElementById('regStepBadge').textContent = 'Krok 2 z 2 • Lokalita a bonus';
+      document.getElementById('regStep1').style.display = 'none';
+      document.getElementById('regStep2').style.display = 'block';
+    }
+
+    function finishProviderRegistration() {
+      const name = document.getElementById('regName').value.trim();
+      const trade = document.getElementById('regTrade').value;
+      const city = document.getElementById('regCity').value.trim() || 'Prievidza';
+      const phone = document.getElementById('regPhone').value.trim();
+      const radius = document.getElementById('regRadius').value.trim() || `${city} a okolie`;
+      const note = document.getElementById('regNote').value.trim() || 'Nový registrovaný profil v regióne.';
+
+      state.activeProvider = { name, trade, city, phone, radius, note };
+      state.credits += 10;
+      state.role = 'provider';
+      state.providerTab = 'jobs';
+      saveState();
+      closeRegisterModal();
+      showToast(`Vitaj, ${name}! Pripísaných +10 uvítacích kreditov.`);
+      render();
+    }
+
+    function render() {
+      const isCustomer = state.role === 'customer';
+      document.getElementById('roleCustomerBtn').classList.toggle('active', isCustomer);
+      document.getElementById('roleProviderBtn').classList.toggle('active', !isCustomer);
+      document.getElementById('activeProviderLabel').textContent =
+        isCustomer
+          ? 'Prievidza a okolie • Zadanie dopytu'
+          : `${state.activeProvider.name} (${state.activeProvider.trade})`;
+
+      const app = document.getElementById('appContent');
+      const nav = document.getElementById('bottomNav');
+
+      if (isCustomer) {
+        nav.innerHTML = `
+          <button class="nav-btn ${state.customerTab === 'new' ? 'active' : ''}" onclick="setCustomerTab('new')">
+            <span>＋</span><span>Nový dopyt</span>
+          </button>
+          <button class="nav-btn ${state.customerTab === 'mine' ? 'active' : ''}" onclick="setCustomerTab('mine')">
+            <span>📋</span><span>Moje dopyty (${state.jobs.length})</span>
+          </button>
+        `;
+        app.innerHTML = state.customerTab === 'new' ? renderCustomerNewJob() : renderCustomerMyJobs();
+      } else {
+        const unlockedCount = state.jobs.filter(j => j.unlocked).length;
+        nav.innerHTML = `
+          <button class="nav-btn ${state.providerTab === 'jobs' ? 'active' : ''}" onclick="setProviderTab('jobs')">
+            <span>🔧</span><span>Dopyty</span>
+          </button>
+          <button class="nav-btn ${state.providerTab === 'unlocked' ? 'active' : ''}" onclick="setProviderTab('unlocked')">
+            <span>🔓</span><span>Odomknuté (${unlockedCount})</span>
+          </button>
+          <button class="nav-btn ${state.providerTab === 'credits' ? 'active' : ''}" onclick="setProviderTab('credits')">
+            <span>💳</span><span>Kredity (${state.credits})</span>
+          </button>
+        `;
+        if (state.providerTab === 'jobs') app.innerHTML = renderProviderJobs(false);
+        else if (state.providerTab === 'unlocked') app.innerHTML = renderProviderJobs(true);
+        else app.innerHTML = renderProviderCredits();
+      }
+    }
+
+    function renderCustomerNewJob() {
+      return `
+        <div class="card">
+          <h2 class="card-title">Zadaj dopyt v okolí Prievidze</h2>
+          <p class="muted" style="margin-top:0;">Opíš, čo potrebuješ opraviť alebo prezuť. Majstri a servisy v okolí ti vedia poslať ponuku.</p>
+
+          <form onsubmit="submitJob(event)">
+            <div class="form-group">
+              <label for="jobTitle">Čo potrebuješ vyriešiť? *</label>
+              <input type="text" id="jobTitle" placeholder="napr. Prezutie 4 kolies, tečúci sifón, diagnostika auta..." required />
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="jobTrade">Odbor *</label>
+                <select id="jobTrade" onchange="toggleCustomTradeInput()">
+                  <option value="Automechanik">Automechanik</option>
+                  <option value="Autoelektrikár">Autoelektrikár</option>
+                  <option value="Pneuservis">Pneuservis</option>
+                  <option value="Inštalatér / Kúrenár">Inštalatér / Kúrenár</option>
+                  <option value="Elektrikár">Elektrikár</option>
+                  <option value="Hodinový manžel">Hodinový manžel</option>
+                  <option value="Iné (vlastný odbor)">Iné (vlastný odbor)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="jobCity">Mesto / obec *</label>
+                <input type="text" id="jobCity" value="Prievidza" placeholder="napr. Bojnice, Handlová, Nováky..." required />
+              </div>
+            </div>
+
+            <div class="form-group" id="customTradeWrap" style="display:none;">
+              <label for="jobCustomTrade">Vlastný odbor</label>
+              <input type="text" id="jobCustomTrade" placeholder="napr. Obkladač, Zámočník, Klimatizácie..." />
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="jobTiming">Kedy to súri?</label>
+                <select id="jobTiming">
+                  <option value="Čo najskôr">Čo najskôr</option>
+                  <option value="Tento týždeň" selected>Tento týždeň</option>
+                  <option value="Budúci týždeň">Budúci týždeň</option>
+                  <option value="Podľa dohody">Podľa dohody</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="jobBudget">Orientačný rozpočet</label>
+                <input type="text" id="jobBudget" placeholder="napr. 40 €, 100 – 150 €, dohodou" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="jobMaterial">Materiál / diely</label>
+              <select id="jobMaterial">
+                <option value="Dohodou s majstrom">Dohodou s majstrom</option>
+                <option value="Mám vlastný materiál / diely">Mám vlastný materiál / diely</option>
+                <option value="Nech zabezpečí majster / servis">Nech zabezpečí majster / servis</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="jobDescription">Popis problému alebo požiadavky *</label>
+              <textarea id="jobDescription" placeholder="Čím presnejší popis, tým lepšiu ponuku dostaneš..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="jobPhoto">Fotka (voliteľné)</label>
+              <input type="file" id="jobPhoto" accept="image/*" onchange="handlePhotoChange(event)" />
+              ${draftPhotoDataUrl ? `<img src="${draftPhotoDataUrl}" alt="Náhľad fotky" class="photo-preview" />` : ''}
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="customerName">Tvoje meno</label>
+                <input type="text" id="customerName" placeholder="napr. Marek" />
+              </div>
+              <div class="form-group">
+                <label for="customerPhone">Telefón (zobrazí sa po odomknutí)</label>
+                <input type="tel" id="customerPhone" placeholder="+421 900 000 000" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Odoslať dopyt</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderCustomerMyJobs() {
+      if (!state.jobs.length) {
+        return `<div class="card"><p class="muted">Zatiaľ nemáš žiadne dopyty.</p></div>`;
+      }
+
+      return state.jobs.map(job => {
+        const offersHtml = job.offers.length
+          ? job.offers.map(o => `
+              <div class="offer-item">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <strong>${escapeHtml(o.providerName)}</strong>
+                  <span class="tag ${o.accepted ? 'tag-ok' : ''}">${o.accepted ? 'Potvrdená' : escapeHtml(o.price)}</span>
+                </div>
+                <div class="muted" style="margin-top:4px;">${escapeHtml(o.note)} • Tel.: ${escapeHtml(o.providerPhone)}</div>
+                ${!o.accepted && job.status !== 'booked'
+                  ? `<button class="btn btn-success btn-sm" style="margin-top:8px;" onclick="acceptOffer('${job.id}', '${o.id}')">Potvrdiť ponuku</button>`
+                  : ''}
+              </div>
+            `).join('')
+          : `<div class="muted" style="margin-top:8px;">Zatiaľ bez cenovej ponuky. Prepnite sa do režimu <strong>Som Majster</strong>, odomknite kontakt a odošlite skúšobnú ponuku.</div>`;
+
+        const reviewHtml = job.status === 'booked'
+          ? (job.review
+              ? `<div class="contact-box" style="background:var(--primary-soft); border-color:#99f6e4; color:var(--text);">
+                   <strong>Tvoje hodnotenie: ${job.review.rating}/5 ★</strong><br/>
+                   ${escapeHtml(job.review.comment)}
+                 </div>`
+              : `<div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
+                   <label>Zanechaj recenziu po dohode</label>
+                   <div class="grid-2" style="margin-bottom:8px;">
+                     <select onchange="reviewInputs['${job.id}'] = {...(reviewInputs['${job.id}'] || {comment:''}), rating: this.value}">
+                       <option value="5">5 ★ – Výborné</option>
+                       <option value="4">4 ★ – Dobré</option>
+                       <option value="3">3 ★ – Priemerné</option>
+                     </select>
+                     <input type="text" placeholder="Krátky komentár..." oninput="reviewInputs['${job.id}'] = {...(reviewInputs['${job.id}'] || {rating:5}), comment: this.value}" />
+                   </div>
+                   <button class="btn btn-light btn-sm" onclick="submitReview('${job.id}')">Uložiť recenziu</button>
+                 </div>`)
+          : '';
+
+        return `
+          <div class="card">
+            <div class="job-top">
+              <div>
+                <span class="tag">${escapeHtml(job.trade)}</span>
+                <span class="tag ${job.status === 'booked' ? 'tag-ok' : ''}" style="margin-left:4px;">
+                  ${job.status === 'booked' ? 'Dohodnuté' : 'Otvorený'}
+                </span>
+              </div>
+              <span class="muted">${escapeHtml(job.city)}</span>
+            </div>
+            <h3 class="job-title">${escapeHtml(job.title)}</h3>
+            <p class="muted" style="margin:6px 0;">${escapeHtml(job.description)}</p>
+            ${job.photo ? `<img src="${job.photo}" alt="Fotka dopytu" class="photo-preview" />` : ''}
+            <div class="job-meta">
+              <span>🕒 ${escapeHtml(job.timing)}</span>
+              <span>💶 ${escapeHtml(job.budget)}</span>
+              <span>🧩 ${escapeHtml(job.material)}</span>
+            </div>
+            <div style="margin-top:10px;">
+              <strong style="font-size:13px;">Ponuky (${job.offers.length})</strong>
+              ${offersHtml}
+            </div>
+            ${reviewHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProviderJobs(onlyUnlocked) {
+      const trades = ['Všetko', 'Automechanik', 'Autoelektrikár', 'Pneuservis', 'Inštalatér / Kúrenár', 'Elektrikár', 'Hodinový manžel'];
+      const filtered = state.jobs.filter(j => {
+        if (onlyUnlocked && !j.unlocked) return false;
+        if (!onlyUnlocked && state.selectedFilter !== 'Všetko' && j.trade !== state.selectedFilter) return false;
+        if (state.searchQuery.trim()) {
+          const q = state.searchQuery.toLowerCase();
+          const hay = `${j.title} ${j.city} ${j.trade} ${j.description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const headerBanner = `
+        <div class="credit-bar">
+          <div>
+            <div style="font-size:12px; opacity:0.9;">Zostatok kreditov</div>
+            <div class="credit-value">${state.hasMonthlyPass ? 'PAUŠÁL AKTÍVNY' : state.credits + ' kreditov'}</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-light btn-sm" onclick="openRegisterModal()">+ Registrovať sa</button>
+            <button class="btn btn-accent btn-sm" onclick="setProviderTab('credits')">Dobiť</button>
+          </div>
+        </div>
+      `;
+
+      const filtersHtml = onlyUnlocked ? '' : `
+        <div class="form-group">
+          <input type="search" placeholder="Hľadať v Prievidzi a okolí (napr. brzdy, prezutie, Bojnice)..."
+            value="${escapeHtml(state.searchQuery)}"
+            oninput="state.searchQuery = this.value; render();" />
+        </div>
+        <div class="chips">
+          ${trades.map(t => `
+            <button class="chip ${state.selectedFilter === t ? 'active' : ''}"
+              onclick="state.selectedFilter = '${t}'; render();">${t}</button>
+          `).join('')}
+        </div>
+      `;
+
+      if (!filtered.length) {
+        return headerBanner + filtersHtml + `
+          <div class="card"><p class="muted">Pre zvolený filter tu zatiaľ nie sú žiadne dopyty.</p></div>
+        `;
+      }
+
+      const cardsHtml = filtered.map(job => {
+        const draftOffer = offerInputs[job.id] || { price: '', note: '' };
+        const canAfford = state.hasMonthlyPass || state.credits >= job.creditCost;
+
+        return `
+          <div class="card">
+            <div class="job-top">
+              <div>
+                <span class="tag">${escapeHtml(job.trade)}</span>
+                <span class="tag tag-credit" style="margin-left:4px;">
+                  ${state.hasMonthlyPass ? 'V paušále' : job.creditCost + ' kreditov'}
+                </span>
+              </div>
+              <span class="muted">${escapeHtml(job.city)}</span>
+            </div>
+            <h3 class="job-title">${escapeHtml(job.title)}</h3>
+            <p class="muted" style="margin:6px 0;">${escapeHtml(job.description)}</p>
+            ${job.photo ? `<img src="${job.photo}" alt="Fotka dopytu" class="photo-preview" />` : ''}
+            <div class="job-meta">
+              <span>🕒 ${escapeHtml(job.timing)}</span>
+              <span>💶 ${escapeHtml(job.budget)}</span>
+              <span>🧩 ${escapeHtml(job.material)}</span>
+            </div>
+
+            ${!job.unlocked
+              ? `<button class="btn btn-primary" style="width:100%; margin-top:8px;"
+                   ${!canAfford ? 'disabled' : ''}
+                   onclick="unlockJob('${job.id}')">
+                   ${canAfford
+                     ? `Odomknúť kontakt (${state.hasMonthlyPass ? '0 – paušál' : job.creditCost + ' kreditov'})`
+                     : `Nedostatok kreditov (potrebuješ ${job.creditCost})`}
+                 </button>`
+              : `<div class="contact-box">
+                   <div><strong>Zákazník:</strong> ${escapeHtml(job.customerName)}</div>
+                   <div><strong>Telefón:</strong> <a href="tel:${escapeHtml(job.customerPhone)}">${escapeHtml(job.customerPhone)}</a></div>
+                 </div>
+                 <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+                   <label style="font-size:12px;">Poslať cenovú ponuku</label>
+                   <div class="grid-2" style="margin-bottom:8px;">
+                     <input type="text" placeholder="Cena (napr. 45 €)" value="${escapeHtml(draftOffer.price)}"
+                       oninput="offerInputs['${job.id}'] = {...(offerInputs['${job.id}'] || {note:''}), price: this.value}" />
+                     <input type="text" placeholder="Kedy môžeš prísť..." value="${escapeHtml(draftOffer.note)}"
+                       oninput="offerInputs['${job.id}'] = {...(offerInputs['${job.id}'] || {price:''}), note: this.value}" />
+                   </div>
+                   <button class="btn btn-success btn-sm" onclick="sendOffer('${job.id}')">Odoslať ponuku</button>
+                 </div>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      return headerBanner + filtersHtml + cardsHtml;
+    }
+
+    function renderProviderCredits() {
+      return `
+        <div class="credit-bar">
+          <div>
+            <div style="font-size:12px; opacity:0.9;">Aktuálny stav</div>
+            <div class="credit-value">${state.credits} kreditov</div>
+            <div style="font-size:12px; opacity:0.9;">${state.hasMonthlyPass ? 'Mesačný paušál aktívny' : 'Platba kreditmi za odomknutie (4 / 8 / 12)'}</div>
+          </div>
+          <button class="btn btn-light btn-sm" onclick="openRegisterModal()">Nový profil (+10)</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Dobíjacie balíčky kreditov (demo)</h3>
+          <p class="muted" style="margin-top:0;">Na testovanie si vieš kredity okamžite pripísať bez platobnej brány.</p>
+          <div class="packages-grid">
+            <div class="pkg-card">
+              <div>
+                <div class="tag">Štart</div>
+                <div style="font-size:20px; font-weight:800; margin-top:6px;">20 kreditov</div>
+                <div class="muted">cca 2–5 dopytov</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="buyPackage(20, 15, 'Štart')">Dobiť • 15 €</button>
+            </div>
+            <div class="pkg-card">
+              <div>
+                <div class="tag tag-credit">Odporúčané</div>
+                <div style="font-size:20px; font-weight:800; margin-top:6px;">50 kreditov</div>
+                <div class="muted">výhodnejšia cena</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="buyPackage(50, 35, 'Aktívny majster')">Dobiť • 35 €</button>
+            </div>
+            <div class="pkg-card">
+              <div>
+                <div class="tag">Servis / Tím</div>
+                <div style="font-size:20px; font-weight:800; margin-top:6px;">120 kreditov</div>
+                <div class="muted">pre častejšie dopyty</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="buyPackage(120, 75, 'Servis / Tím')">Dobiť • 75 €</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Alternatíva: Mesačný paušál</h3>
+          <p class="muted" style="margin-top:0;">Pre servisy alebo aktívnych majstrov, ktorí nechcú riešiť odomykanie po jednotlivých dopytoch.</p>
+          <button class="btn ${state.hasMonthlyPass ? 'btn-light' : 'btn-accent'}" onclick="toggleMonthlyPass()">
+            ${state.hasMonthlyPass ? 'Zrušiť demo paušál' : 'Aktivovať demo paušál'}
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Aktívny profil & reset dát</h3>
+          <p class="muted" style="margin:4px 0 12px;">
+            <strong>${escapeHtml(state.activeProvider.name)}</strong> • ${escapeHtml(state.activeProvider.trade)} • ${escapeHtml(state.activeProvider.city)} (${escapeHtml(state.activeProvider.phone)})
+          </p>
+          <button class="btn btn-light btn-sm" onclick="resetDemoData()">Obnoviť pôvodné ukážkové dopyty</button>
+        </div>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
